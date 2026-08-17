@@ -40,7 +40,7 @@ class Brand(models.Model):
     slug=models.CharField(null=True,blank=True)
     
     def save(self, *args, **kwargs):
-        self.slug=self.slug(self.name)
+        self.slug=slugify(self.name)
        
         super(Brand, self).save(*args, **kwargs) # Call the real save() method
     
